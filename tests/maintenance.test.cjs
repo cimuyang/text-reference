@@ -4,6 +4,14 @@ const { EditorState } = require("@codemirror/state");
 const core = require("../src/core");
 const m = require("../src/maintenance");
 const { harness } = require("./helpers.cjs");
+test("unpacking skips empty quotes but keeps valid references in legacy and compact data", () => {
+  const storage = require("../src/storage");
+  const valid = { ...core.capture("原句", 0, 2, "日志.md"), name: "日志", target: "专题.md", token: "链接" };
+  const refs = [{ ...valid, id: "empty", quote: "" }, valid];
+  for (const data of [{ schemaVersion: 3, refs }, storage.pack({}, refs)]) {
+    assert.deepEqual(storage.unpack(data).map((r) => r.id), [valid.id]);
+  }
+});
 test("compact migration shares verified anchors and preserves independent duplicate occurrences", async () => {
   const h = harness();
   const tracking = require("../src/source-tracking");

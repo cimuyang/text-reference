@@ -79,11 +79,12 @@ function preview(text, n) {
   return n && chars.length > n ? chars.slice(0, n).join("") + "…" : text;
 }
 function locate(text, r) {
+  if (!r.quote) return { status: "missing" };
   const hits = [];
   let at = 0;
   while ((at = text.indexOf(r.quote, at)) !== -1) {
     hits.push(at);
-    at += Math.max(1, r.quote.length);
+    at += 1; // The next occurrence may overlap this one.
   }
   if (!hits.length) return { status: "missing" };
   if (hits.length === 1)

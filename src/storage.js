@@ -33,7 +33,7 @@ function unpack(data) {
   if (!Array.isArray(data?.refs)) return [];
   const valid = (r) => r && [
     "id", "target", "source", "name", "quote", "prefix", "suffix",
-  ].every((k) => typeof r[k] === "string");
+  ].every((k) => typeof r[k] === "string") && r.quote.length > 0;
   if (data.schemaVersion !== 4)
     return data.refs.filter((r) => valid(r) && typeof r.token === "string" && r.token);
   const refs = [];
