@@ -51,6 +51,20 @@ test("duplicate text requires unique context, never picks first by distance", ()
   assert.equal(c.locate("甲目标乙\n甲目标乙", r).status, "ambiguous");
   assert.equal(c.locate("丙目标丁\n戊目标己", r).status, "ambiguous");
 });
+test("overlapping occurrences without context are ambiguous", () => {
+  assert.deepEqual(c.locate("哈哈哈哈", make("哈哈哈")), { status: "ambiguous" });
+});
+test("context can select the later overlapping occurrence", () => {
+  const text = "哈哈哈哈";
+  assert.deepEqual(c.locate(text, make(text, 1)), {
+    status: "found",
+    start: 1,
+    end: 4,
+  });
+});
+test("an empty quote is missing", () => {
+  assert.deepEqual(c.locate("正文", { quote: "" }), { status: "missing" });
+});
 test("deleted or changed original is missing", () =>
   assert.equal(c.locate("改写了", make("原句")).status, "missing"));
 test("grapheme preview never splits emoji and zero means full", () => {

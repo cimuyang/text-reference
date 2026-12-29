@@ -5428,11 +5428,12 @@ var require_core = __commonJS({
       return n && chars.length > n ? chars.slice(0, n).join("") + "\u2026" : text;
     }
     function locate(text, r) {
+      if (!r.quote) return { status: "missing" };
       const hits = [];
       let at = 0;
       while ((at = text.indexOf(r.quote, at)) !== -1) {
         hits.push(at);
-        at += Math.max(1, r.quote.length);
+        at += 1;
       }
       if (!hits.length) return { status: "missing" };
       if (hits.length === 1)
@@ -6469,7 +6470,7 @@ var require_storage = __commonJS({
         "quote",
         "prefix",
         "suffix"
-      ].every((k) => typeof r[k] === "string");
+      ].every((k) => typeof r[k] === "string") && r.quote.length > 0;
       if (data.schemaVersion !== 4)
         return data.refs.filter((r) => valid(r) && typeof r.token === "string" && r.token);
       const refs = [];
